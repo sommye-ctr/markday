@@ -1,12 +1,23 @@
 import '../date_utils.dart';
+import '../markday_event.dart';
 import '../material.dart';
 import 'day_cell.dart';
 
 class MonthGrid extends StatelessWidget {
-  const MonthGrid({super.key, required this.month, required this.today});
+  const MonthGrid({
+    super.key,
+    required this.month,
+    required this.today,
+    required this.selectedDay,
+    required this.eventsOn,
+    required this.onDayTap,
+  });
 
   final DateTime month;
   final DateTime today;
+  final DateTime? selectedDay;
+  final List<MarkdayEvent> Function(DateTime day) eventsOn;
+  final ValueChanged<DateTime> onDayTap;
 
   static const double rowHeight = 52;
 
@@ -30,8 +41,11 @@ class MonthGrid extends StatelessWidget {
                   Expanded(
                     child: DayCell(
                       day: day,
+                      events: eventsOn(day),
                       isOutsideMonth: day.month != month.month,
                       isToday: isSameDay(day, today),
+                      isSelected: isSameDay(day, selectedDay),
+                      onTap: () => onDayTap(day),
                     ),
                   ),
               ],

@@ -1,38 +1,60 @@
+import '../markday_event.dart';
 import '../material.dart';
+import 'event_markers.dart';
 
 class DayCell extends StatelessWidget {
   const DayCell({
     super.key,
     required this.day,
+    required this.events,
     required this.isOutsideMonth,
     required this.isToday,
+    required this.isSelected,
+    required this.onTap,
   });
 
   final DateTime day;
+  final List<MarkdayEvent> events;
   final bool isOutsideMonth;
   final bool isToday;
+  final bool isSelected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
 
-    return Center(
-      child: Container(
-        width: 36,
-        height: 36,
-        alignment: Alignment.center,
-        decoration: isToday
-            ? BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: colors.primary),
-              )
-            : null,
-        child: Text(
-          '${day.day}',
-          style: TextStyle(
-            color: isOutsideMonth ? colors.outline : colors.onSurface,
+    final Color textColor;
+    if (isSelected) {
+      textColor = colors.onPrimary;
+    } else if (isOutsideMonth) {
+      textColor = colors.outline;
+    } else {
+      textColor = colors.onSurface;
+    }
+
+    return InkWell(
+      onTap: onTap,
+      customBorder: const CircleBorder(),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: isSelected ? colors.primary : null,
+              border: isToday && !isSelected
+                  ? Border.all(color: colors.primary)
+                  : null,
+            ),
+            child: Text('${day.day}', style: TextStyle(color: textColor)),
           ),
-        ),
+          const SizedBox(height: 4),
+          EventMarkers(events: events),
+        ],
       ),
     );
   }
