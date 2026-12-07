@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in markday looks or behaves wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of steps or code that shows the bug.
+      placeholder: |
+        1. Open the example app
+        2. Go to March 2027
+        3. Tap the 30th
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recording
+      description: Drag images or a video here.
+  - type: input
+    id: platform
+    attributes:
+      label: Device or platform
+      placeholder: Pixel 7 (Android 15), Chrome on Windows, ...
+    validations:
+      required: true
+  - type: input
+    id: flutter-version
+    attributes:
+      label: Flutter version
+      description: The first line of `flutter --version`.
+    validations:
+      required: true

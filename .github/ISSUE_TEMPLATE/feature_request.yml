@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest something markday should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Describe what you're trying to build, and what's missing or hard today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could markday help?
+      description: Your idea for the feature. A sketch or screenshot from another app is welcome.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?

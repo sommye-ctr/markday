@@ -1,0 +1,42 @@
+# Runs untrusted PR code, so read-only. preview-deploy.yml publishes the result.
+name: PR preview build
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build the example app for the web
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter build web --release \
+            --base-href "/${{ github.event.repository.name }}/pr-${{ github.event.pull_request.number }}/"
+
+      - name: Package the preview
+        run: |
+          mkdir preview
+          cp -r example/build/web preview/site
+          echo "${{ github.event.pull_request.number }}" > preview/pr-number
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: preview
+          retention-days: 7
